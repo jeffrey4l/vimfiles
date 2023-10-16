@@ -3,7 +3,7 @@
 """"""""""""""""""""""""
 " Valid Options: [ nerdtree, nvim-tree, no ]
 let g:tree_plugin = 'nerdtree'
-"let g:tree_plugin = 'nvim-tree'
+" let g:tree_plugin = 'nvim-tree'
 " Valid Options: [ fzf, ctrlp, no ]
 let g:fuzz_plugin = 'fzf'
 " Valid Options: [ nvim-comment, nerdcommenter ]
@@ -53,13 +53,13 @@ Plug 'momota/cisco.vim'
 Plug 'raimon49/requirements.txt.vim', {'for': 'requirements'}
 Plug 'sukima/vim-tiddlywiki'
 " Plug 'rafael84/vim-wsd'
-if has('nvim')
-	"Plug 'nvim-treesitter/nvim-treesitter', {'do': ':TSUpdate'}
-	"Plug 'nvim-treesitter/nvim-treesitter-refactor'
-	"Plug 'nvim-treesitter/playground'
-else
-	Plug 'sheerun/vim-polyglot'
-endif
+"if has('nvim')
+"	Plug 'nvim-treesitter/nvim-treesitter', {'do': ':TSUpdate'}
+"	Plug 'nvim-treesitter/nvim-treesitter-refactor'
+"	Plug 'nvim-treesitter/playground'
+"else
+"	Plug 'sheerun/vim-polyglot'
+"endif
 Plug 'google/vim-jsonnet'
 Plug 'sedan07/vim-mib'
 Plug 'pangloss/vim-javascript'
@@ -111,7 +111,7 @@ Plug 'tpope/vim-markdown'
 """"""""""
 " Editor "
 """"""""""
-Plug 'simnalamburt/vim-mundo'
+" Plug 'simnalamburt/vim-mundo'
 Plug 'Valloric/MatchTagAlways'
 Plug 'easymotion/vim-easymotion'
 Plug 'mattn/emmet-vim'
@@ -122,7 +122,7 @@ Plug 'gyim/vim-boxdraw'
 
 if has('nvim') && commenter == 'nvim-comment'
   Plug 'terrortylor/nvim-comment'
-elseif commenter == 'nerdcommenter'
+elseif g:commenter == 'nerdcommenter'
   Plug 'preservim/nerdcommenter'
 endif
 
@@ -208,7 +208,8 @@ if !exists('g:vscode')
   Plug 'neoclide/coc-yank', {'tag': '*', 'do': 'yarn install --frozen-lockfile && yarn build'}
   " Plug 'clangd/coc-clangd', {'do': 'yarn install --frozen-lockfile && yarn build'}
   " Plug 'neoclide/coc-css', {'tag': '*', 'do': 'yarn install --frozen-lockfile && yarn build'}
-  Plug 'neoclide/coc-java', {'do': 'yarn install --frozen-lockfile && yarn build'}
+  Plug 'neoclide/coc-highlight', {'do': 'yarn install --frozen-lockfile && yarn build'}
+  " Plug 'neoclide/coc-java', {'do': 'yarn install --frozen-lockfile && yarn build'}
   Plug 'neoclide/coc-tsserver', {'tag': '*', 'do': 'yarn install --frozen-lockfile && yarn build'}
   Plug 'yaegassy/coc-esbonio', {'do': 'yarn install --frozen-lockfile'}
   Plug 'neoclide/coc-vimtex', {'do': 'yarn install --frozen-lockfile'}

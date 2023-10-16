@@ -4,6 +4,15 @@ filetype plugin on
 syntax on
 filetype indent on
 
+set foldmethod=marker
+" <2-LeftMouse>     Open fold, or select word or % match.
+nnoremap <expr> <2-LeftMouse> foldclosed(line('.')) == -1 ? "\<2-LeftMouse>" : 'zo'
+autocmd BufRead,BufNewFile *.yaml,*.yml setl foldmethod=indent autoindent
+autocmd BufRead,BufNewFile Makefile setl noexpandtab tabstop=4 shiftwidth=4 softtabstop=4
+set nofoldenable
+
+set maxmapdepth=5000
+
 set number
 set hlsearch
 set incsearch
@@ -23,8 +32,6 @@ set noswapfile
 
 autocmd BufRead,BufNewFile *.py setl shiftwidth=4 softtabstop=4
 
-set foldmethod=marker
-set nofoldenable
 
 set formatoptions+=Bm
 

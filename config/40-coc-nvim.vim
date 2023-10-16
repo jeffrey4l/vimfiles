@@ -173,3 +173,7 @@ imap <C-j> <Plug>(coc-snippets-expand-jump)
 
 " Use <leader>x for convert visual selected code to snippet
 xmap <leader>x  <Plug>(coc-convert-snippet)
+
+" coc-highlight
+autocmd CursorHold * silent call CocActionAsync('highlight')
+

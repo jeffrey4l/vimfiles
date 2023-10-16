@@ -1,4 +1,8 @@
 {
+  "highlight": {
+    "colors.enable": true,
+  },
+  "highlight.colors.enable": true,
   "python.linting.flake8Enabled": true,
   "python.linting.flake8Path": "/usr/bin/flake8",
   "suggest.noselect": true,
@@ -63,7 +67,7 @@
     }
   },
   "go.disable":{
-    "diagnostics": true
+    "diagnostics1": true
   },
   "go.goplsOptions": {
     "analyses": {

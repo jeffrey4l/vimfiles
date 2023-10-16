@@ -1,16 +1,15 @@
-if !has_key(plugs, 'vim-treesitter')
-  finish
-endif
-
-
+if !has_key(plugs, 'nvim-treesitter') | finish | endif
 
 lua <<EOF
 require'nvim-treesitter.configs'.setup {
-  ensure_installed = "maintained", -- one of "all", "maintained" (parsers with maintainers), or a list of languages
+  -- one of "all", "maintained" (parsers with maintainers), or a list of languages
+  ensure_installed = "all",
+  -- ensure_installed = { "python", "go", "dockerfile", "java", "vim", "css", "bash", "c", "diff" },
   ignore_install = { }, -- List of parsers to ignore installing
   highlight = {
     enable = true,              -- false will disable the whole extension
-    disable = { "c", "rust" },  -- list of language that will be disabled
+    -- list of language that will be disabled
+    disable = { "c", "rust", "yaml", "java" },
   },
   refactor = {
     highlight_current_scope = { enable = false },
@@ -39,6 +38,3 @@ require'nvim-treesitter.configs'.setup {
   },
 }
 EOF
-
-set foldmethod=expr
-set foldexpr=nvim_treesitter#foldexpr()

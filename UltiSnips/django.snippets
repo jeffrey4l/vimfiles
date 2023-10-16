@@ -9,7 +9,9 @@
 # can either not specify them, or override them, e.g. auto_now_add=False.
 
 snippet auto
-	${1:FIELDNAME} = models.AutoField()
+${1:FIELDNAME} = models.AutoField()
+endsnippet
+
 snippet bool
 	${1:FIELDNAME} = models.BooleanField(${2:default=True})
 snippet char

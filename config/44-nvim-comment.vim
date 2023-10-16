@@ -1,3 +1,5 @@
+if !has_key(plugs, 'nvim-comment') | finish | endif
+
 function ConfigNVIMComment()
 lua <<EOF
   require('nvim_comment').setup()
