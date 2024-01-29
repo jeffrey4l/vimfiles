@@ -7,7 +7,7 @@ map <leader>b :Buffers<CR>
 map <leader>t :Tags<CR>
 map <leader>w :Windows<CR>
 "map <leader>c :Commits<CR>
-map <leader>m :Maps<CR>
+map <leader>m :Marks<CR>
 map <leader>l :Lines<CR>
 
 let g:fzf_layout = { 'window': 'enew' }

@@ -9,6 +9,10 @@ set foldmethod=marker
 nnoremap <expr> <2-LeftMouse> foldclosed(line('.')) == -1 ? "\<2-LeftMouse>" : 'zo'
 autocmd BufRead,BufNewFile *.yaml,*.yml setl foldmethod=indent autoindent
 autocmd BufRead,BufNewFile Makefile setl noexpandtab tabstop=4 shiftwidth=4 softtabstop=4
+
+autocmd BufRead,BufNewFile go.mod setl filetype=gomod
+autocmd BufRead,BufNewFile go.sum setl filetype=gosum
+
 set nofoldenable
 
 set maxmapdepth=5000

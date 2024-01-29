@@ -70,6 +70,7 @@ Plug 'wgwoods/vim-systemd-syntax'
 Plug 'Joorem/vim-haproxy'
 " JSX and TSX syntax pretty highlighting
 Plug 'maxmellon/vim-jsx-pretty'
+Plug 'itkq/fluentd-vim'
 
 """""""""
 " icons "
@@ -214,16 +215,10 @@ if !exists('g:vscode')
   Plug 'yaegassy/coc-esbonio', {'do': 'yarn install --frozen-lockfile'}
   Plug 'neoclide/coc-vimtex', {'do': 'yarn install --frozen-lockfile'}
   Plug 'iamcco/coc-diagnostic', {'do': 'yarn install --frozen-lockfile'}
+  Plug 'fannheyward/coc-rust-analyzer', {'do': 'yarn install --frozen-lockfile'}
 endif
 
-" Plug 'w0rp/ale'
-" Plug 'rhysd/vim-grammarous'
 Plug 'mileszs/ack.vim'
-
-"""""""""""""""""
-" Time Tracking "
-"""""""""""""""""
-" Plug 'wakatime/vim-wakatime'
 
 call plug#end()
 

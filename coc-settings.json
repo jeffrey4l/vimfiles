@@ -1,14 +1,14 @@
 {
-  "highlight": {
-    "colors.enable": true,
-  },
+  "highlight": { "colors.enable": true },
   "highlight.colors.enable": true,
+  "rust-analyzer.updates.checkOnStartup": false,
+  "rust-analyzer.updates.prompt": false,
+  "rust-analyzer.server.extraEnv": { "http_proxy": "http://10.10.0.112:7890", "https_proxy": "http://10.10.0.112:7890" },
   "python.linting.flake8Enabled": true,
   "python.linting.flake8Path": "/usr/bin/flake8",
+  "python.linting.flake8Args": [ "--max-line-length=160" ],
   "suggest.noselect": true,
-  "yaml.schemas": {
-    "https://json.schemastore.org/ansible-playbook": "config.yml"
-  },
+  "yaml.schemas": { "https://json.schemastore.org/ansible-playbook": "config.yml" },
   "suggest.completionItemKindLabels": {
     "constructor": "\ufb25",
     "keyword": "\uf1de",
@@ -46,23 +46,10 @@
     },
     "ccls": {
       "command": "ccls",
-      "filetypes": [
-        "c",
-        "cpp",
-        "objc",
-        "objcpp"
-      ],
-      "rootPatterns": [
-        ".ccls",
-        "compile_commands.json",
-        ".vim/",
-        ".git/",
-        ".hg/"
-      ],
+      "filetypes": [ "c", "cpp", "objc", "objcpp" ],
+      "rootPatterns": [ ".ccls", "compile_commands.json", ".vim/", ".git/", ".hg/" ],
       "initializationOptions": {
-        "cache": {
-          "directory": "/tmp/ccls"
-        }
+        "cache": { "directory": "/tmp/ccls" }
       }
     }
   },
