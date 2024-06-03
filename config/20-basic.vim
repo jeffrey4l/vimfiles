@@ -45,7 +45,7 @@ set encoding=utf-8
 
 set t_Co=256
 if &diff
-  colorscheme molokai
+  colorscheme desert
 else
   execute 'colorscheme '.g:colorschema
 endif

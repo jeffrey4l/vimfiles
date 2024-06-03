@@ -20,7 +20,6 @@ if !exists("g:colorschema")
   endif
 endif
 
-
 call plug#begin('~/.vim/plugged')
 """""""""""""""
 " colorschema "
@@ -216,6 +215,7 @@ if !exists('g:vscode')
   Plug 'neoclide/coc-vimtex', {'do': 'yarn install --frozen-lockfile'}
   Plug 'iamcco/coc-diagnostic', {'do': 'yarn install --frozen-lockfile'}
   Plug 'fannheyward/coc-rust-analyzer', {'do': 'yarn install --frozen-lockfile'}
+  Plug 'yaegassy/coc-ansible', {'do': 'yarn install --frozen-lockfile'}
 endif
 
 Plug 'mileszs/ack.vim'

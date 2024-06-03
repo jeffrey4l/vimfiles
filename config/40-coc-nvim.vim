@@ -114,10 +114,10 @@ nmap <leader>qf  <Plug>(coc-fix-current)
 command! -nargs=0 Format :call CocAction('format')
 
 " Add `:Fold` command to fold current buffer.
-command! -nargs=? Fold :call     CocAction('fold', <f-args>)
+command! -nargs=? Fold   :call CocAction('fold', <f-args>)
 
 " Add `:OR` command for organize imports of the current buffer.
-command! -nargs=0 OR   :call     CocAction('runCommand', 'editor.action.organizeImport')
+command! -nargs=0 OR     :call CocAction('runCommand', 'editor.action.organizeImport')
 
 " Add (Neo)Vim's native statusline support.
 " NOTE: Please see `:h coc-status` for integrations with external plugins that
@@ -177,3 +177,9 @@ xmap <leader>x  <Plug>(coc-convert-snippet)
 " coc-highlight
 autocmd CursorHold * silent call CocActionAsync('highlight')
 
+"""""""""""""""
+" coc-ansible "
+"""""""""""""""
+let g:coc_filetype_map = {
+  \ 'yaml.ansible': 'ansible',
+  \ }
