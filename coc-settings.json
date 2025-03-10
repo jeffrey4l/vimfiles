@@ -9,6 +9,7 @@
   "python.linting.flake8Args": [ "--max-line-length=160" ],
   "suggest.noselect": true,
   "yaml.schemas": { "https://json.schemastore.org/ansible-playbook": "config.yml" },
+  "inlayHint.enable": false,
   "suggest.completionItemKindLabels": {
     "constructor": "\ufb25",
     "keyword": "\uf1de",
@@ -51,6 +52,12 @@
       "initializationOptions": {
         "cache": { "directory": "/tmp/ccls" }
       }
+    },
+    "jsonnet": {
+      "command": "jsonnet-language-server",
+      "args": ["-t"],
+      "rootPatterns": [".git/", "jsonnetfile.json"],
+      "filetypes": ["jsonnet","libsonnet"]
     }
   },
   "go.disable":{

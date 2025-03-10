@@ -11,6 +11,8 @@ autocmd BufReadPre *.docx set ro
 autocmd BufReadPost *.docx silent %!docx2txt "%" -
 " require antiword
 autocmd BufReadPost *.doc silent %!antiword "%"
+autocmd BufReadPost *.wps silent %!antiword "%"
+autocmd BufReadPost *.wpt silent %!antiword "%"
 
 """""""
 " PDF "
@@ -43,3 +45,9 @@ autocmd BufReadPost *.pyc silent %!uncompyle6 '%'
 """"""""""""""
 " require jad
 autocmd BufReadPost *.class silent %!jad -p %
+
+" sqlite3 "
+autocmd BufReadPost *.sqlite silent %!sqlite3 "%" '.dump'
+autocmd BufReadPost *.sqlite3 silent %!sqlite3 "%" '.dump'
+" autocmd BufReadPost *.db silent %!sqlite3 "%" '.dump'
+autocmd BufReadPost *.db silent %!sqlite3 "%" '.schema'

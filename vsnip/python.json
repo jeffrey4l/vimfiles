@@ -1,0 +1,17 @@
+{
+  "ipdb": {
+    "prefix": "ipdb",
+    "body": "__import__(\"ipdb\").set_trace()",
+    "description": "ipdb set trace"
+  },
+  "code": {
+    "prefix": "code",
+    "body": "# -*- coding:utf-8 -*-",
+    "description": "coding utf8"
+  },
+  "log": {
+    "prefix": "log",
+    "body": "LOG = logging.getLogger(__name__)",
+    "description": "log get logger"
+  }
+}

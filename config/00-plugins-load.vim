@@ -20,6 +20,12 @@ if !exists("g:colorschema")
   endif
 endif
 
+" Valid Options: [ coc, cmp, coq ]
+let g:completion = 'cmp'
+
+" Valid Options: [ codeium, doubao, github, avante ]
+let g:ai_plugin = 'codeium'
+
 call plug#begin('~/.vim/plugged')
 """""""""""""""
 " colorschema "
@@ -51,6 +57,8 @@ Plug 'momota/cisco.vim'
 " Plug 'elzr/vim-json'
 Plug 'raimon49/requirements.txt.vim', {'for': 'requirements'}
 Plug 'sukima/vim-tiddlywiki'
+Plug 'cappyzawa/starlark.vim'
+Plug 'vmware-tanzu/ytt.vim'
 " Plug 'rafael84/vim-wsd'
 "if has('nvim')
 "	Plug 'nvim-treesitter/nvim-treesitter', {'do': ':TSUpdate'}
@@ -75,7 +83,8 @@ Plug 'itkq/fluentd-vim'
 " icons "
 """""""""
 if has('nvim')
-	Plug 'kyazdani42/nvim-web-devicons'
+	" Plug 'kyazdani42/nvim-web-devicons'
+  Plug 'nvim-tree/nvim-web-devicons' "or Plug 'echasnovski/mini.icons'
 else
 	Plug 'ryanoasis/vim-devicons'
 endif
@@ -97,8 +106,8 @@ endif
 """""""""""
 " Outline "
 """""""""""
-Plug 'majutsushi/tagbar', { 'on': 'TagbarToggle' }
-" Plug 'liuchengxu/vista.vim'
+" Plug 'majutsush/tagbar', { 'on': 'TagbarToggle' }
+Plug 'liuchengxu/vista.vim'
 " Plug 'rbgrouleff/bclose.vim'
 
 """"""""""""
@@ -144,7 +153,8 @@ Plug 'reedes/vim-pencil'
 """""""""""""""
 " Status Line "
 """""""""""""""
-Plug 'vim-airline/vim-airline'
+" Plug 'vim-airline/vim-airline'
+Plug 'nvim-lualine/lualine.nvim'
 
 if fuzz_plugin == 'ctrlp'
   Plug 'ctrlpvim/ctrlp.vim'
@@ -160,8 +170,8 @@ let g:peekaboo_window='vert bo 50new'
 " Snippet "
 """""""""""
 " conflict with coc.vim tab https://github.com/SirVer/ultisnips/issues/1052
-"Plug 'SirVer/ultisnips'
-Plug 'honza/vim-snippets'
+" Plug 'SirVer/ultisnips'
+" Plug 'honza/vim-snippets'
 
 """""""
 " git "
@@ -186,42 +196,105 @@ set diffopt+=internal,algorithm:patience
 " coc.vim "
 """""""""""
 if !exists('g:vscode')
-  Plug 'neoclide/coc.nvim', {
-        \ 'branch': 'release'}
-  Plug 'fannheyward/coc-pyright', {
-        \ 'do': 'yarn install --frozen-lockfile && yarn build',
-        \ 'for': 'python' }
-  Plug 'iamcco/coc-vimlsp', {'tag': '*', 'do': 'yarn install --frozen-lockfile && yarn build'}
-  Plug 'josa42/coc-go', {
-        \ 'tag': '*',
-        \ 'for': 'go',
-        \ 'do': 'yarn install --frozen-lockfile && yarn build'}
-  Plug 'fannheyward/coc-sql', {'do': 'yarn install --frozen-lockfile && yarn build'}
-  Plug 'kkiyama117/coc-toml', {'tag': '*', 'do': 'yarn install --frozen-lockfile && yarn build'}
-  Plug 'josa42/coc-sh', {'tag': '*', 'do': 'yarn install --frozen-lockfile && yarn build'}
-  " disable coc-git plugin in diff mode
-  " Plug 'neoclide/coc-git', Cond(!&diff, {'tag': '*', 'do': 'yarn install --frozen-lockfile && yarn build'})
-  " Plug 'neoclide/coc-json', {'tag': '*', 'do': 'yarn install --frozen-lockfile && yarn build'}
-  Plug 'neoclide/coc-snippets', {'tag': '*', 'do': 'yarn install --frozen-lockfile && yarn build'}
-  " Plug 'neoclide/coc-solargraph', {'tag': '*', 'do': 'yarn install --frozen-lockfile && yarn build'}
-  " Plug 'neoclide/coc-yaml', {'tag': '*', 'do': 'yarn install --frozen-lockfile && yarn build'}
-  Plug 'neoclide/coc-yank', {'tag': '*', 'do': 'yarn install --frozen-lockfile && yarn build'}
-  " Plug 'clangd/coc-clangd', {'do': 'yarn install --frozen-lockfile && yarn build'}
-  " Plug 'neoclide/coc-css', {'tag': '*', 'do': 'yarn install --frozen-lockfile && yarn build'}
-  Plug 'neoclide/coc-highlight', {'do': 'yarn install --frozen-lockfile && yarn build'}
-  " Plug 'neoclide/coc-java', {'do': 'yarn install --frozen-lockfile && yarn build'}
-  Plug 'neoclide/coc-tsserver', {'tag': '*', 'do': 'yarn install --frozen-lockfile && yarn build'}
-  Plug 'yaegassy/coc-esbonio', {'do': 'yarn install --frozen-lockfile'}
-  Plug 'neoclide/coc-vimtex', {'do': 'yarn install --frozen-lockfile'}
-  Plug 'iamcco/coc-diagnostic', {'do': 'yarn install --frozen-lockfile'}
-  Plug 'fannheyward/coc-rust-analyzer', {'do': 'yarn install --frozen-lockfile'}
-  Plug 'yaegassy/coc-ansible', {'do': 'yarn install --frozen-lockfile'}
+  if stridx(g:completion, 'coc') >= 0
+    Plug 'neoclide/coc.nvim', {
+          \ 'branch': 'release'}
+    Plug 'fannheyward/coc-pyright', {
+          \ 'do': 'yarn install --frozen-lockfile && yarn build',
+          \ 'for': 'python' }
+    Plug 'iamcco/coc-vimlsp', {'tag': '*', 'do': 'yarn install --frozen-lockfile && yarn build'}
+    Plug 'josa42/coc-go', {
+          \ 'tag': '*',
+          \ 'for': 'go',
+          \ 'do': 'yarn install --frozen-lockfile && yarn build'}
+    Plug 'fannheyward/coc-sql', {'do': 'yarn install --frozen-lockfile && yarn build'}
+    Plug 'kkiyama117/coc-toml', {'tag': '*', 'do': 'yarn install --frozen-lockfile && yarn build'}
+    Plug 'josa42/coc-sh', {'tag': '*', 'do': 'yarn install --frozen-lockfile && yarn build'}
+    " disable coc-git plugin in diff mode
+    " Plug 'neoclide/coc-git', Cond(!&diff, {'tag': '*', 'do': 'yarn install --frozen-lockfile && yarn build'})
+    " Plug 'neoclide/coc-json', {'tag': '*', 'do': 'yarn install --frozen-lockfile && yarn build'}
+    Plug 'neoclide/coc-snippets', {'tag': '*', 'do': 'yarn install --frozen-lockfile && yarn build'}
+    " Plug 'neoclide/coc-solargraph', {'tag': '*', 'do': 'yarn install --frozen-lockfile && yarn build'}
+    " Plug 'neoclide/coc-yaml', {'tag': '*', 'do': 'yarn install --frozen-lockfile && yarn build'}
+    Plug 'neoclide/coc-yank', {'tag': '*', 'do': 'yarn install --frozen-lockfile && yarn build'}
+    " Plug 'clangd/coc-clangd', {'do': 'yarn install --frozen-lockfile && yarn build'}
+    " Plug 'neoclide/coc-css', {'tag': '*', 'do': 'yarn install --frozen-lockfile && yarn build'}
+    Plug 'neoclide/coc-highlight', {'do': 'yarn install --frozen-lockfile && yarn build'}
+    " Plug 'neoclide/coc-java', {'do': 'yarn install --frozen-lockfile && yarn build'}
+    Plug 'neoclide/coc-tsserver', {'tag': '*', 'do': 'yarn install --frozen-lockfile && yarn build'}
+    Plug 'yaegassy/coc-esbonio', {'do': 'yarn install --frozen-lockfile'}
+    Plug 'neoclide/coc-vimtex', {'do': 'yarn install --frozen-lockfile'}
+    Plug 'iamcco/coc-diagnostic', {'do': 'yarn install --frozen-lockfile'}
+    Plug 'fannheyward/coc-rust-analyzer', {'do': 'yarn install --frozen-lockfile'}
+    Plug 'yaegassy/coc-ansible', {'do': 'yarn install --frozen-lockfile'}
+  endif
+  if stridx(g:completion, 'cmp') >= 0
+    Plug 'neovim/nvim-lspconfig'
+
+    Plug 'hrsh7th/cmp-nvim-lsp'
+    Plug 'hrsh7th/cmp-buffer'
+    Plug 'hrsh7th/cmp-path'
+    Plug 'hrsh7th/cmp-cmdline'
+    Plug 'hrsh7th/nvim-cmp'
+
+    " https://github.com/hrsh7th/vim-vsnip
+    Plug 'hrsh7th/vim-vsnip'
+    Plug 'hrsh7th/vim-vsnip-integ'
+    Plug 'hrsh7th/cmp-vsnip'
+    Plug 'rafamadriz/friendly-snippets'
+
+    " LuaSnip
+    Plug 'L3MON4D3/LuaSnip'
+    Plug 'saadparwaiz1/cmp_luasnip'
+
+    Plug 'hrsh7th/cmp-calc'
+  endif
+  if stridx(g:completion, 'coq') >= 0
+    Plug 'ms-jpq/coq_nvim', {'branch': 'coq'}
+    Plug 'ms-jpq/coq.artifacts', {'branch': 'artifacts'}
+    Plug 'ms-jpq/coq.thirdparty', {'branch': '3p'}
+  endif
+endif
+
+""""""
+" AI "
+""""""
+
+if has('nvim')
+  if stridx(g:ai_plugin, 'codeium') >= 0
+    Plug 'Exafunction/codeium.vim'
+  endif
+  if g:ai_plugin == 'avante'
+    Plug 'yetone/avante.nvim', { 'branch': 'main', 'do': 'make' }
+
+    Plug 'zbirenbaum/copilot.lua'
+
+    Plug 'stevearc/dressing.nvim'
+    Plug 'nvim-lua/plenary.nvim'
+    Plug 'MunifTanjim/nui.nvim'
+    Plug 'HakonHarnes/img-clip.nvim'
+  endif
+  if stridx(g:ai_plugin, 'doubao') >=0
+    Plug 'chenxuan520/vim-ai-doubao'
+  endif
+  if g:ai_plugin == 'github'
+    Plug 'github/copilot.vim'
+    Plug 'zbirenbaum/copilot.lua'
+    Plug 'nvim-lua/plenary.nvim'
+    Plug 'CopilotC-Nvim/CopilotChat.nvim', { 'branch': 'canary' }
+  endif
 endif
 
 Plug 'mileszs/ack.vim'
 
 call plug#end()
 
+let g:vim_ai_name="doubao"
+
 let g:auto_git_diff_show_window_at_right=1
 
 let g:python_highlight_all = 1
+
+lua << END
+require('lualine').setup()
+END

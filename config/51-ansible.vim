@@ -16,10 +16,17 @@ let g:tagbar_type_ansible = {
 	\ ],
 	\ 'sort' : 0
 \ }
-let g:tagbar_type_yaml = {
+let g:tagbar_type_yaml_ansible = {
 	\ 'ctagstype' : 'ansible',
 	\ 'kinds' : [
 		\ 't:tasks'
+	\ ],
+	\ 'sort' : 0
+\ }
+
+let g:tagbar_type_yaml = {
+	\ 'ctagstype' : 'yaml',
+	\ 'kinds' : [
 	\ ],
 	\ 'sort' : 0
 \ }
