@@ -272,3 +272,12 @@ let g:tagbar_type_yang = {
     \ ]
 \ }
 
+
+let g:tagbar_type_gohtmltmpl = {
+\ 'ctagstype' : 'gohtmltmpl',
+    \ 'kinds'     : [
+        \ 'd:Define'
+    \ ]
+\ }
+
+

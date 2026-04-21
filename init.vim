@@ -12,4 +12,3 @@ else
     \   execute '%! ansible-vault decrypt --output -' |
     \ endif
 endif
-
