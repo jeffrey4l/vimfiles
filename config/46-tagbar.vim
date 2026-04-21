@@ -131,6 +131,36 @@ let g:tagbar_type_markdown_disable = {
     \ 'sort': 0,
 \ }
 
+
+let g:tagbar_type_go = {
+	\ 'ctagstype' : 'go',
+	\ 'kinds'     : [
+		\ 'p:package',
+		\ 'i:imports:1',
+		\ 'c:constants',
+		\ 'v:variables',
+		\ 't:types',
+		\ 'n:interfaces',
+		\ 'w:fields',
+		\ 'e:embedded',
+		\ 'm:methods',
+		\ 'r:constructor',
+		\ 'f:functions'
+	\ ],
+	\ 'sro' : '.',
+	\ 'kind2scope' : {
+		\ 't' : 'ctype',
+		\ 'n' : 'ntype'
+	\ },
+	\ 'scope2kind' : {
+		\ 'ctype' : 't',
+		\ 'ntype' : 'n'
+	\ },
+	\ 'ctagsbin'  : 'gotags',
+	\ 'ctagsargs' : '-sort -silent'
+\ }
+
+
 let g:tagbar_type_ginkgo = {
     \ 'ctagstype': 'ginkgo',
     \ 'ctagsbin' : '/home/jeffrey/99cloud/mec/dr/a.py',
@@ -144,11 +174,11 @@ let g:tagbar_type_ginkgo = {
     \ ],
     \ 'sro' : '»',
     \ 'kind2scope' : {
-        \ 'd' : 'describe',
-        \ 'c' : 'context',
-        \ 'b' : 'beforeEach',
-        \ 'a' : 'afterEach',
-        \ 'i' : 'it',
+        \ 'd' : 'Describe',
+        \ 'c' : 'Context',
+        \ 'b' : 'BeforeEach',
+        \ 'a' : 'AfterEach',
+        \ 'i' : 'It',
     \ },
     \ 'sort': 0,
 \ }

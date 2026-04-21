@@ -139,6 +139,9 @@ endif
 " Disable readonly for vimdiff
 if &diff
     set noreadonly
+    set wrap
+else
+  set nowrap
 endif
 " set wrap for all file in diff mode
 autocmd VimEnter * if &diff | execute 'windo set wrap' | endif

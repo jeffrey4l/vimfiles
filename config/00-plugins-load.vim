@@ -27,6 +27,8 @@ let g:completion = 'coc'
 let g:ai_plugin = 'avante'
 
 call plug#begin('~/.vim/plugged')
+
+Plug 'Einenlum/yaml-revealer'
 """""""""""""""
 " colorschema "
 """""""""""""""
@@ -93,6 +95,14 @@ Plug 'pearofducks/ansible-vim'
 Plug 'mustache/vim-mustache-handlebars'
 Plug 'posva/vim-vue'
 
+"""""""""
+" align "
+"""""""""
+Plug 'Vonr/align.nvim'
+Plug 'echasnovski/mini.align'
+Plug 'godlygeek/tabular'
+Plug 'easymotion/vim-easymotion'
+
 """"""""
 " tree "
 """"""""
@@ -106,8 +116,8 @@ endif
 """""""""""
 " Outline "
 """""""""""
-" Plug 'majutsush/tagbar', { 'on': 'TagbarToggle' }
-Plug 'liuchengxu/vista.vim'
+Plug 'majutsush/tagbar', { 'on': 'TagbarToggle' }
+" Plug 'liuchengxu/vista.vim'
 " Plug 'rbgrouleff/bclose.vim'
 
 """"""""""""
@@ -122,11 +132,9 @@ Plug 'tpope/vim-markdown'
 """"""""""
 " Plug 'simnalamburt/vim-mundo'
 Plug 'Valloric/MatchTagAlways'
-Plug 'easymotion/vim-easymotion'
 Plug 'mattn/emmet-vim'
 Plug 'tpope/vim-repeat'
 Plug 'tpope/vim-surround'
-Plug 'godlygeek/tabular'
 Plug 'gyim/vim-boxdraw'
 
 if has('nvim') && commenter == 'nvim-comment'
@@ -191,9 +199,18 @@ Plug 'inkarkat/vim-ConflictMotions'
 
 Plug 'vim-scripts/toggle_mouse'
 
+""""""""
+" Diff "
+""""""""
 " Trigger by `vimdiff -c ':let g:diffchar=1'`
 Plug 'rickhowe/diffchar.vim', Cond(exists('g:diffchar'))
 set diffopt+=internal,algorithm:patience
+" https://stackoverflow.com/a/63609247
+Plug 'will133/vim-dirdiff'
+if &diff
+  set wrap
+endif
+
 
 """""""""""
 " coc.vim "
@@ -302,3 +319,9 @@ require('lualine').setup()
 END
 
 endif
+
+" Start interactive EasyAlign in visual mode (e.g. vipga)
+xmap ga <Plug>(EasyAlign)
+
+" Start interactive EasyAlign for a motion/text object (e.g. gaip)
+nmap ga <Plug>(EasyAlign)
