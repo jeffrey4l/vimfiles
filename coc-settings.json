@@ -6,7 +6,7 @@
   "rust-analyzer.server.extraEnv": { "http_proxy": "http://10.10.0.112:7890", "https_proxy": "http://10.10.0.112:7890" },
   "python.linting.flake8Enabled": true,
   "python.linting.flake8Path": "/usr/bin/flake8",
-  "python.linting.flake8Args": [ "--max-line-length=160" ],
+  "python.linting.flake8Args": [ "--max-line-length=320" ],
   "suggest.noselect": true,
   "yaml.schemas": { "https://json.schemastore.org/ansible-playbook": "config.yml" },
   "inlayHint.enable": false,
